@@ -1,0 +1,820 @@
+/* FONT Import */ 
+@import url("font.css");
+
+/* 1. VARIABLES & RESET */
+:root {
+    --previred-purple: #521c78;
+    --previred-purple-dark: #371252;
+    --previred-gold: #f6c33c;
+    --previred-gray: #ececf2;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: "Google Sans", Arial, sans-serif;
+    background: #f6f7fb;
+    color: #2a2a2a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden; /* GLOBAL OVERFLOW FIX */
+}
+
+/* 2. BASE & TYPOGRAPHY */
+.title,
+.subtitle,
+.panel-heading,
+.panel-block,
+.button,
+.user-banner,
+.action-bar {
+    font-family: "Google Sans", Arial, sans-serif;
+}
+
+.title {
+    color: var(--previred-purple-dark);
+}
+
+.subtitle {
+    color: #363636;
+    line-height: 1.4;
+}
+
+/* Helper Classes (Replacements for inline styles) */
+.text-previred-purple {
+    color: var(--previred-purple) !important;
+}
+
+.search-field-padding {
+    padding-right: 0;
+}
+
+.search-field-padding-x {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.search-actions-padding {
+    padding-left: 0;
+}
+
+.search-clean-padding {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+
+/* 3. LAYOUT (Header, Hero, Dashboard) */
+.container {
+    width: 100%;
+    max-width: 1600px;
+}
+
+/* Header */
+.hero.is-previred.site-header {
+    background: #521c78;
+    color: #fff;
+    padding-bottom: 0;
+}
+
+.header-accent {
+    height: 3px;
+    background: linear-gradient(90deg, #ff9900, #f8ba03);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-logo {
+    max-height: 44px;
+}
+
+.header a {
+    font-weight: 500;
+}
+
+/* Dashboard */
+.dashboard {
+    padding-top: 2rem;
+    flex: 1;
+    display: flex;
+}
+
+.dashboard > .container {
+    flex: 1;
+}
+
+.dashboard .columns {
+    gap: 0;
+}
+
+.dashboard-sidebar {
+    flex: 0 0 auto;
+    max-width: 320px;
+    min-width: 280px;
+    width: 100%;
+    padding-right: 0;
+}
+
+.dashboard-content {
+    /* margin rules managed in responsive section */
+    /* Intentionally empty for potential future overrides */
+}
+
+/* Side Panel */
+.side-panel {
+    background: #fff;
+    border: 1px solid #dcdce4;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(34, 26, 51, 0.05);
+}
+
+.side-panel .accordion-item:first-child .accordion-trigger {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.side-panel .accordion-item:last-child .accordion-trigger {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom: none
+}
+
+.side-panel .panel-block,
+.side-panel .panel-heading {
+    border-color: #ededf5;
+}
+
+.side-panel .panel-heading {
+    background: #f9f9ff;
+    font-weight: 600;
+}
+
+/* Intro Grid System */
+.intro-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.intro-text {
+    grid-column: span 9;
+    min-width: 0;
+}
+
+.important-message {
+    grid-column: span 3;
+    min-width: 0;
+}
+
+.search-area {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.search-area hr {
+    margin: 1.5rem 0;
+}
+
+/* Intro Stack (Alternative Layout) */
+.intro-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.intro-stack .search-area hr {
+    margin: 1.5rem 0 0.75rem;
+}
+
+
+/* 4. UI COMPONENTS (Buttons, Inputs, Forms) */
+
+/* Buttons */
+button {
+    color: white;
+}
+
+.button.is-primary {
+    background: var(--previred-purple);
+    border-color: var(--previred-purple);
+    color: white;
+}
+
+.button.is-primary:hover {
+    background: var(--previred-purple-dark);
+    border-color: var(--previred-purple-dark);
+}
+
+.button-previred-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    background-color: #f2f2f2;
+    color: #414141;
+    border: none;
+    border-radius: 5px;
+    box-shadow: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    padding: 0 1rem;
+}
+
+.button-previred-search:hover {
+    background-color: #e6e4e4;
+}
+
+.button-previred-search svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.button-previred-search .button-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 18px;
+}
+
+.button-previred-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: #3a3a3a;
+    font-weight: 600;
+    font-size: 0.8rem;
+    min-height: 20px;
+    padding: 4px 8px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.button-previred-reset:hover {
+    background: #fbf6ff;
+}
+
+.button-previred-reset svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* User Menu */
+.user-menu {
+    position: relative;
+}
+
+.user-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.user-icon {
+    display: none;
+    width: 24px;
+    height: 24px;
+}
+
+.user-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.user-prefix {
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.user-name {
+    font-weight: 600;
+}
+
+.user-toggle .chevron {
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #f8ba03;
+    border-bottom: 2px solid #f8ba03;
+    transform: rotate(45deg);
+    margin-left: 0.4rem;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 20px);
+    right: 0;
+    width: max-content;
+    min-width: 280px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e0e0e0;
+    overflow: visible;
+    color: #3a3a3a;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    z-index: 10;
+}
+
+.user-menu.is-open .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.user-summary {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 999px;
+    background: #f9f1ff;
+    color: #531b78;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    aspect-ratio: 1 / 1;
+}
+
+.user-full-name {
+    color: #232323;
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+}
+
+.user-role {
+    color: #666666;
+    font-size: 0.8rem;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.4rem;
+    color: #3a3a3a;
+    text-decoration: none;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-item + .dropdown-item {
+    border-top: 1px solid #e0e0e0;
+}
+
+.dropdown-item:hover {
+    background: #f7f7f7;
+}
+
+.dropdown-item:nth-of-type(2) {
+    border-top: none;
+}
+
+.dropdown-logout {
+    padding-top: calc(0.9rem + 10px);
+    padding-bottom: calc(0.9rem + 10px);
+}
+
+.dropdown-icon svg {
+    display: block;
+}
+
+/* Accordion */
+.accordion-item + .accordion-item {
+    border-top: 1px solid #f1f1f5;
+}
+
+.accordion-trigger {
+    width: 100%;
+    background: #f3f3f3;
+    border-bottom: 1px solid #e2e2e2;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #3a3a3a;
+    cursor: pointer;
+}
+
+.accordion-icon svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+}
+
+.accordion-panel {
+    max-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    will-change: max-height;
+}
+
+.accordion-link {
+    color: #363636;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: block;
+    padding: 0.8rem 0 0.8rem 2rem;
+}
+
+.accordion-link:hover {
+    background-color: #fbf7ff;
+}
+
+.accordion-item.is-open .accordion-icon svg {
+    transform: rotate(180deg);
+}
+
+/* Action Bar */
+.action-bar {
+    border-top: 1px solid #ececf2;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+}
+
+.action-bar .button.is-primary {
+    background: var(--previred-purple);
+    border-color: var(--previred-purple);
+    color: white;
+    border-radius: 4px;
+}
+
+/* Forms */
+.search-form-row {
+    gap: 16px;
+    align-items: flex-end;
+}
+
+.search-form-row .column {
+    padding-bottom: 0;
+}
+
+.search-field .select,
+.search-field .input {
+    width: 100%;
+}
+
+.search-actions {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.search-actions .button {
+    width: 100%;
+}
+
+.search-clean {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
+
+/* 5. DATA COMPONENTS (Tables, Cards, Messages) */
+
+/* Workflow Card */
+.workflow-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.75rem;
+}
+
+/* Workflow Table */
+.workflow-card .table thead th {
+    background: var(--previred-purple);
+    color: #fff;
+    border: none;
+    font-size: 14px;
+}
+
+.workflow-card .table tbody td {
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.workflow-card .table td a {
+    color: var(--previred-purple);
+    font-weight: 600;
+}
+
+.workflow-card .workflow-table {
+    border: none;
+    box-shadow: none;
+}
+
+.workflow-card .workflow-table th,
+.workflow-card .workflow-table td {
+    border: none;
+}
+
+.workflow-card .workflow-table tbody tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+.workflow-card .workflow-table tbody tr:nth-child(odd) {
+    background: #fff;
+}
+
+.workflow-card .workflow-table tbody tr:hover {
+    background: #edeff0;
+}
+
+.workflow-card .workflow-table .payroll-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Search Results Table */
+.search-results-table {
+    border: 1px solid #dcdce4;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(34, 26, 51, 0.05);
+}
+
+.results-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.results-table {
+    margin-bottom: 0;
+    min-width: 520px;
+    width: 100%;
+}
+
+.results-table thead th {
+    background: var(--previred-purple);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.results-table tbody td {
+    border-top: 1px solid #ececf2;
+    font-weight: 500;
+    font-size: 0.9rem;
+    vertical-align: middle;
+    background: #fff;
+}
+
+.results-table button {
+    min-width: 100px;
+}
+
+/* Messages & Notifications */
+.message {
+    margin-bottom: 0;
+}
+
+.message .message-header {
+    padding: 0.5rem 1rem 0.4rem 1.5rem;
+    font-size: 0.875rem;
+    color: #614000;
+    background-color: #ffda6a;
+}
+
+.message .message-body {
+    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    color: #4a2909;
+}
+
+.notification.reminder {
+    background: #fff7dd;
+    border: 1px solid #f2d896;
+    color: #7a6726;
+}
+
+.content-instructions {
+    background-color: #fcf8ff;
+    color: #521c78;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.content-blue {
+    line-height: 1.4;
+    font-size: 0.875rem;
+}
+
+.content-warning {
+    background-color: #fff7dd;
+    border-inline-start: 5px solid #ffda6a;
+    color: #6a5000;
+    padding: 12px 16px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.content-warning button {
+    background-color: #fee593;
+    color: #6a5000 !important;
+    border: none;
+}
+
+.content-warning--stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.content-warning--stacked .acknowledgement-button {
+    align-self: flex-end;
+    color: #fff;
+}
+
+
+/* 6. RESPONSIVE & OVERFLOW FIXES */
+
+/* Global Table Scroll Fix */
+.table-container {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0;
+    max-width: 100%;
+}
+
+/* Ensure tables inside containers have a minimum width to trigger scroll */
+.table-container .table {
+    width: 100%;
+    min-width: 600px; /* Force minimum width to guarantee scroll on mobile */
+    table-layout: auto;
+}
+
+@media (max-width: 1023px) {
+    .dashboard-sidebar {
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .dashboard-content {
+        margin-left: 0;
+        margin-top: 24px;
+    }
+
+    /* Intro Grid Adjustments */
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-text,
+    .important-message,
+    .search-area {
+        grid-column: span 1;
+    }
+
+    /* Keep warning message interaction order valid if needed */
+    .intro-grid .important-message {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile Form Stacking Enforcement */
+    .search-form-row {
+        display: block !important;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .search-form-row .column {
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin-bottom: 1rem; /* 1rem spacing between fields */
+    }
+
+    /* Reset custom paddings in mobile for full width */
+    .search-field-padding,
+    .search-field-padding-x,
+    .search-actions-padding,
+    .search-clean-padding {
+        padding: 0 !important;
+    }
+
+    .search-actions {
+        width: 100%;
+        justify-content: flex-start;
+        padding-left: 0 !important;
+    }
+
+    .search-clean {
+        justify-content: flex-start; /* Align left on mobile */
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .message,
+    .notification {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .search-block .title {
+        margin-bottom: 0.75rem;
+    }
+
+    .search-form-row {
+        margin-top: 0.25rem;
+    }
+
+    .user-prefix,
+    .user-name {
+        display: none;
+    }
+
+    .user-toggle .chevron {
+        display: none;
+    }
+
+    .user-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dashboard-sidebar {
+        flex: 0 0 auto;
+        padding-right: 24px;
+    }
+}
+
+/* Modules Section */
+ .service-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.module-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+} 
+
+.title .span-title {
+    font-size: 14px;
+    color: #3f3f3f;
+    font-style: italic;
+}
+
+.modules .title {
+    border-bottom: 1px solid #ececf2;
+    line-height: 36px;
+}
+
+.remuneraciones .subtitle {
+    font-style: italic;
+    color: #7b18c1;
+    font-weight: 500;
+}
